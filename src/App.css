@@ -1,38 +1,415 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+  color: #fff;
+  min-height: 100vh;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.App-header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  color: #ffeb3b;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.game-code-display, .game-status {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+}
+
+.game-code-display strong {
+  color: #81d4fa;
+  font-size: 1.4rem;
+}
+
+.winning-status {
+  color: #ffeb3b;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.App-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.control-panel, .cards-panel {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.control-panel {
+  flex: 1;
+  min-width: 300px;
+}
+
+.cards-panel {
+  flex: 2;
+  min-width: 600px;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #ffcc80;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #bbdefb;
+  font-weight: 500;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 1rem;
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.button-group {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #2196f3, #1976d2);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-success {
+  background: linear-gradient(to right, #4caf50, #388e3c);
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.btn-warning {
+  background: linear-gradient(to right, #ff9800, #f57c00);
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(to right, #f44336, #d32f2f);
+  color: white;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.auto-check-control {
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.auto-check-control label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.current-numbers-panel {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.numbers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.called-number {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ff5722;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.cards-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.bingo-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 15px;
+  color: #333;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s;
+}
+
+.bingo-card:hover {
+  transform: translateY(-5px);
+}
+
+.bingo-card.winning {
+  box-shadow: 0 0 20px #ffeb3b;
+  border: 3px solid #ffeb3b;
+  animation: glow 2s infinite;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 10px #ffeb3b; }
+  50% { box-shadow: 0 0 25px #ffeb3b; }
+  100% { box-shadow: 0 0 10px #ffeb3b; }
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #2196f3;
+  color: #1a237e;
+}
+
+.card-header h3 {
+  margin: 0;
+}
+
+.win-badge {
+  display: inline-block;
+  background-color: #4caf50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.bingo-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bingo-letter {
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  color: #2196f3;
+  padding: 5px;
+  margin-bottom: 5px;
+  background-color: #e3f2fd;
+  border-radius: 4px;
+}
+
+.bingo-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  background: white;
+}
+
+.bingo-cell.free {
+  background-color: #ffecb3;
+  color: #ff6f00;
+  font-weight: bold;
+}
+
+.bingo-cell.marked {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+  text-decoration: line-through;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.check-win-btn {
+  padding: 8px 15px;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.card-token {
+  font-size: 0.8rem;
+  color: #666;
+  font-family: monospace;
+}
+
+.no-cards-message {
+  text-align: center;
+  padding: 50px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  font-size: 1.2rem;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #2196f3;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .App-main {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .control-panel, .cards-panel {
+    min-width: 100%;
+  }
+  
+  .cards-container {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 }
+
+@media (max-width: 768px) {
+  .game-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .cards-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+}
+
